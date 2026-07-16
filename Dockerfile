@@ -15,4 +15,9 @@ RUN \
 
 RUN  pip3 install prometheus_client paramiko pyyaml boto3 slackclient && mkdir /openshift-python
 
+# [Project Darkstar] Pin vulnerable transitive dependencies:
+# CVE-2026-59886, CVE-2026-59885: pyasn1 DoS via crafted ASN.1 values — fixed in 0.6.4
+# CVE-2026-34993: aiohttp arbitrary code execution via CookieJar.load() — fixed in 3.14.0
+RUN pip3 install "pyasn1>=0.6.4" "aiohttp>=3.14.0"
+
 CMD [ "/bin/sh" ]
